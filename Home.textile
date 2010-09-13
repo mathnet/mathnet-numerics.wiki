@@ -1,1 +1,1 @@
-Welcome to the mathnet-numerics wiki!
+All information about Math.Net numerics can be found on our "codeplex page":http://mathnetnumerics.codeplex.com/.
