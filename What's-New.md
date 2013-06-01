@@ -25,6 +25,11 @@ This is equivalent to executing `IQR(c(3,1,2,4), type=8)` in R. Note that we alw
 
 **SortedArrayStatistics** expects data to be sorted in ascending order and implements Minimum, Maximum, OrderStatistic, Median, Percentile, LowerQuartile, UpperQuartile, InterquartileRange, FiveNumberSummary, Quantile, QuantileCustom. It leverages the ordering for very fast (constant time) order statistics. There's also no need to reorder the data, so other than ArrayStatistics, this class never modifies the provided array. It does not re-implement any operations that cannot leverage the ordering, like Mean or Variance. Use the implementation from ArrayStatistics instead.
 
+    var data = new double[] { 1.0, 2.0, 3.0, 4.0 };
+    var iqr = SortedArrayStatistics.InterquartileRange(data);
+
 **StreamingStatistics** estimates statistics in a single pass without memorization and implements Minimum, Maximum, Mean, Variance, StandardDeviation, PopulationVariance, PopulationStandardDeviation. It does not implement any order statistics, since they require sorting and are thus not computable in a single pass without keeping the data in memory.
 
 The **Statistics** class has been updated to leverage these new implementations internally, and implements all of the statistics mentioned above as extension methods on enumerables. In addition it now also provides an empirical `InverseCDF` function, and provides alternative implementations with a `Func`-suffix for some of the statistics that instead of a parameter return a lambda/function that can be evaluated multiple times efficiently (e.g. for plotting): Quantile, QuantileCustom, Percentile, InverseCDF, OrderStatistic.
+
+    var iqr = new double[] { 3.0, 1.0, 2.0, 4.0 }.InterquartileRange();
