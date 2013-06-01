@@ -1,0 +1,1 @@
+For a full listing of all changes, see our [release notes](https://github.com/mathnet/mathnet-numerics/blob/master/RELEASENOTES.md) directly in the repository.
