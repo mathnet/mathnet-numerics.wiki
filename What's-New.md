@@ -1,6 +1,6 @@
 For a full listing of all changes, see our [release notes](https://github.com/mathnet/mathnet-numerics/blob/master/RELEASENOTES.md) directly in the repository.
 
-## New in v2.5
+## New in v2.5 (April 2013)
 
 ### Statistics
 
@@ -11,7 +11,7 @@ To fix the first issue, we've marked `DescriptiveStatistics.Median` as obsolete 
 The second issue we attacked by introducing three new classes to compute a single statistic directly from the best fitting sample data format:
 
 * `ArrayStatistics`: operates on arrays which are not assumed to be sorted (but doesn't hurt if they are). 
-* `SortedArrayStatistics`: operate on arrays which must be sorted in ascending order.
+* `SortedArrayStatistics`: operates on arrays which must be sorted in ascending order.
 * `StreamingStatistics`: operates on a stream in a single pass, without keeping the full data in memory at any time. Can thus be used to stream over data larger than system memory.
 
 **ArrayStatistics** implements Minimum, Maximum, Mean, Variance, StandardDeviation, PopulationVariance, PopulationStandardDeviation. In addition it implements order statistics functions that reorder the data array (partial sorting) and therefore have the `Inplace`-suffix to indicate the _side effect_. They get slightly faster when calling them repeatedly, yet are usually still faster with up to 5 calls than a full sorting: OrderStatistic, Median, Percentile, LowerQuartile, UpperQuartile, InterquartileRange, FiveNumberSummary, Quantile, QuantileCustom.
