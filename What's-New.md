@@ -28,8 +28,10 @@ This is equivalent to executing `IQR(c(3,1,2,4), type=8)` in R. Note that we alw
     var data = new double[] { 1.0, 2.0, 3.0, 4.0 };
     var iqr = SortedArrayStatistics.InterquartileRange(data); // iqr = 2.16666666666667
 
-**StreamingStatistics** estimates statistics in a single pass without memorization and implements Minimum, Maximum, Mean, Variance, StandardDeviation, PopulationVariance, PopulationStandardDeviation. It does not implement any order statistics, since they require sorting and are thus not computable in a single pass without keeping the data in memory.
+**StreamingStatistics** estimates statistics in a single pass without memorization and implements Minimum, Maximum, Mean, Variance, StandardDeviation, PopulationVariance, PopulationStandardDeviation. It does not implement any order statistics, since they require sorting and are thus not computable in a single pass without keeping the data in memory. No function of this class has any side effects on the data.
 
-The **Statistics** class has been updated to leverage these new implementations internally, and implements all of the statistics mentioned above as extension methods on enumerables. In addition it now also provides an empirical `InverseCDF` function, and provides alternative implementations with a `Func`-suffix for some of the statistics that instead of a parameter return a lambda/function that can be evaluated multiple times efficiently (e.g. for plotting): Quantile, QuantileCustom, Percentile, InverseCDF, OrderStatistic.
+The **Statistics** class has been updated to leverage these new implementations internally, and implements all of the statistics mentioned above as extension methods on enumerables. In addition it now also provides an empirical `InverseCDF` function, and provides alternative implementations with a `Func`-suffix for some of the statistics that instead of a parameter return a lambda/function that can be evaluated multiple times efficiently (e.g. for plotting): Quantile, QuantileCustom, Percentile, InverseCDF, OrderStatistic. No function of this class has any side effects on the data.
 
     var iqr = new double[] { 3.0, 1.0, 2.0, 4.0 }.InterquartileRange(); // iqr = 2.16666666666667
+
+Note that this is generally slower than ArrayStatistis because it requires to copy the array to make sure there are no side effects, and much slower than SortedArrayStatistics which would have constant time (assuming we sorted it manually first).
