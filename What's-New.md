@@ -21,7 +21,7 @@ Example: We want to compute the IQR of {3,1,2,4}.
     var data = new double[] { 3.0, 1.0, 2.0, 4.0 };
     ArrayStatistics.InterquartileRangeInplace(data); // iqr = 2.1667
 
-This is equivalent to executing `IQR(c(3,1,2,4), type=8)` in R. Note that we always default to approximately median-unbiased quantiles, hence type R8. If you need compatibility with another implementation, you can use `QuantileCustom` which accepts either a `QuantileDefinition` enum (we support all 9 R-types, SAS 1-5, Excel, Nist, Hydrology, etc.) or a 4-parameter definition as in Mathematica.
+This is equivalent to executing `IQR(c(3,1,2,4), type=8)` in R. Note that we always default to approximately median-unbiased quantiles (which does _not_ assume samples to be normally distributed), hence type R8. If you need compatibility with another implementation, you can use `QuantileCustom` which accepts either a `QuantileDefinition` enum (we support all 9 R-types, SAS 1-5, Excel, Nist, Hydrology, etc.) or a 4-parameter definition as in Mathematica.
 
 **SortedArrayStatistics** expects data to be sorted in ascending order and implements Minimum, Maximum, OrderStatistic, Median, Percentile, LowerQuartile, UpperQuartile, InterquartileRange, FiveNumberSummary, Quantile, QuantileCustom. It leverages the ordering for very fast (constant time) order statistics. There's also no need to reorder the data, so other than ArrayStatistics, this class never modifies the provided array. It does not re-implement any operations that cannot leverage the ordering, like Mean or Variance. Use the implementation from ArrayStatistics instead.
 
