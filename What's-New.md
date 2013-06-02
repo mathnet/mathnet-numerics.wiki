@@ -1,8 +1,26 @@
 For a full listing of all changes, see our [release notes](https://github.com/mathnet/mathnet-numerics/blob/master/RELEASENOTES.md) directly in the repository.
 
-## New in v2.5 (April 2013)
+# New in v2.5 (April 2013)
 
-### Statistics
+## Statistics
+
+### Order Statistics & Quantiles
+
+Previously our order statistics and quantile functions were quite limited. With this release we finally bring relatively complete quantile support:
+
+* OrderStatistic
+* Median
+* LowerQuartile
+* UpperQuartile
+* InterquartileRange
+* FiveNumberSummary
+* Percentile
+* Quantile
+* QuantileCustom
+
+All of them are implemented on top of the quantile function. We always default to approximately median-unbiased quantiles, usually denoted as type R-8, which does _not_ assume samples to be normally distributed. If you need compatibility with another implementation, you can use `QuantileCustom` which accepts either a `QuantileDefinition` enum (we support all 9 R-types, SAS 1-5, Excel, Nist, Hydrology, etc.) or a 4-parameter definition as in Mathematica.
+
+### More efficient ways to estimate statistics
 
 Previously there were two ways to estimate some statistics from a sample set: The `Statistics` class provided static extension methods to evaluate a single statistic from an enumerable, and `DescriptiveStatistics` to compute a whole set of standard statistics at once. This was unsatisfactory since it was not very efficient: the `DescriptiveStatistics` way actually required more than one pass internally (mostly because of the median) and it was not leveraging the fact that the sample set may already be sorted.
 
@@ -14,16 +32,16 @@ The second issue we attacked by introducing three new classes to compute a singl
 * `SortedArrayStatistics`: operates on arrays which must be sorted in ascending order.
 * `StreamingStatistics`: operates on a stream in a single pass, without keeping the full data in memory at any time. Can thus be used to stream over data larger than system memory.
 
-**ArrayStatistics** implements Minimum, Maximum, Mean, Variance, StandardDeviation, PopulationVariance, PopulationStandardDeviation. In addition it implements order statistics functions that reorder the data array (partial sorting) and therefore have the `Inplace`-suffix to indicate the _side effect_. They get slightly faster when calling them repeatedly, yet are usually still faster with up to 5 calls than a full sorting: OrderStatistic, Median, Percentile, LowerQuartile, UpperQuartile, InterquartileRange, FiveNumberSummary, Quantile, QuantileCustom.
+**ArrayStatistics** implements Minimum, Maximum, Mean, Variance, StandardDeviation, PopulationVariance, PopulationStandardDeviation. In addition it implements all the order statistics/quantile functions mentioned above, but in an inplace way that reorder the data array (partial sorting) and therefore have the `Inplace`-suffix to indicate the _side effect_. They get slightly faster when calling them repeatedly, yet are usually still faster with up to 5 calls than a full sorting.
 
 Example: We want to compute the IQR of {3,1,2,4}.
 
     var data = new double[] { 3.0, 1.0, 2.0, 4.0 };
     ArrayStatistics.InterquartileRangeInplace(data); // iqr = 2.16666666666667
 
-This is equivalent to executing `IQR(c(3,1,2,4), type=8)` in R. Note that we always default to approximately median-unbiased quantiles (which does _not_ assume samples to be normally distributed), hence type R8. If you need compatibility with another implementation, you can use `QuantileCustom` which accepts either a `QuantileDefinition` enum (we support all 9 R-types, SAS 1-5, Excel, Nist, Hydrology, etc.) or a 4-parameter definition as in Mathematica.
+This is equivalent to executing `IQR(c(3,1,2,4), type=8)` in R, with quantile definition type R-8.
 
-**SortedArrayStatistics** expects data to be sorted in ascending order and implements Minimum, Maximum, OrderStatistic, Median, Percentile, LowerQuartile, UpperQuartile, InterquartileRange, FiveNumberSummary, Quantile, QuantileCustom. It leverages the ordering for very fast (constant time) order statistics. There's also no need to reorder the data, so other than ArrayStatistics, this class never modifies the provided array. It does not re-implement any operations that cannot leverage the ordering, like Mean or Variance. Use the implementation from ArrayStatistics instead.
+**SortedArrayStatistics** expects data to be sorted in ascending order and implements Minimum, Maximum, and all the order statistics/quantile functions mentioned above. It leverages the ordering for very fast (constant time) order statistics. There's also no need to reorder the data, so other than ArrayStatistics, this class never modifies the provided array and has no side effect. It does not re-implement any operations that cannot leverage the ordering, like Mean or Variance, so use the implementation from ArrayStatistics instead if needed.
 
     var data = new double[] { 1.0, 2.0, 3.0, 4.0 };
     var iqr = SortedArrayStatistics.InterquartileRange(data); // iqr = 2.16666666666667
