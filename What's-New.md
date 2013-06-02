@@ -1,4 +1,10 @@
-For a full listing of all changes, see our [release notes](https://github.com/mathnet/mathnet-numerics/blob/master/RELEASENOTES.md) directly in the repository.
+This page only shows a few highlights or important changes for each release, but covers them in more detail and sometimes with code samples. For a full listing of all changes, see our [release notes](https://github.com/mathnet/mathnet-numerics/blob/master/RELEASENOTES.md) directly in the repository instead.
+
+# New in v2.6 (Unreleased)
+
+## Root finding
+
+We now provide basic root finding algorithms. A root of a function `x -> f(x)` is a solution of the equation `f(x)=0`. Root-finding algorithms can thus help finding numerical real solutions of equations, provided the resulting `f` is "reasonably well-behaved" and we expect a root in the interval `[a,b]`.
 
 # New in v2.5 (April 2013)
 
