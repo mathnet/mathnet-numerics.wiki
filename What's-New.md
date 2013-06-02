@@ -63,3 +63,7 @@ Most of the quantile functions accept a `tau`-parameter. Often you need to evalu
     var icdf = new[] { 3.0, 1.0, 2.0, 4.0 }.InverseCDFFunc();
     var a = icdf(0.3); // 2
     var b = new[] { 0.0, 0.1, 0.5, 0.9, 1.0 }.Select(icdf).ToArray(); // 1,1,2,4,4
+
+## Linear Algebra
+
+TODO
