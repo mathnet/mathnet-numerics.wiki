@@ -41,10 +41,10 @@ Example: Assume we want to find solutions of `x+1/(x-2) == -2`, hence `x -> f(x)
 
     Func<double, double> f = x => 1/(x - 2) + x + 2;
     Func<double, double> df = x => -1/(x*x - 4*x + 4) + 1;
-    HybridNewtonRaphson.FindRoot(f, df, -2, -1, 1e-14, 100, 20);
-    HybridNewtonRaphson.FindRoot(f, df, 1, 1.99, 1e-14, 100, 20);
-    HybridNewtonRaphson.FindRoot(f, df, -1.5, 1.99, 1e-14, 100, 20);
-    HybridNewtonRaphson.FindRoot(f, df, 1, 6, 1e-14, 100, 20);
+    HybridNewtonRaphson.FindRoot(f, df, -2, -1, 1e-14, 100, 20); // -1.73205080756888
+    HybridNewtonRaphson.FindRoot(f, df, 1, 1.99, 1e-14, 100, 20); // 1.73205080756888
+    HybridNewtonRaphson.FindRoot(f, df, -1.5, 1.99, 1e-14, 100, 20); // 1.73205080756888
+    HybridNewtonRaphson.FindRoot(f, df, 1, 6, 1e-14, 100, 20); // 1.73205080756888
 
 # New in v2.5 (April 2013)
 
