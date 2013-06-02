@@ -21,7 +21,7 @@ Example: Find the real roots of the cubic polynomial `2x^3 + 4x^2 - 50x + 6`:
     Brent.FindRoot(f, -0.5, 0.5, 1e-8, 100); // 0.121247371972135
     Brent.FindRoot(f, 3.5, 4.5, 1e-8, 100); // 4.02540884774855
 
-Note that algorithms like Brent are not ideal for finding (all) roots of a polynomial. We plan to add specific polynomial root finding algorithms later.
+Note that there are better algorithms for finding (all) roots of a polynomial. We plan to add specific polynomial root finding algorithms later on.
 
 Each algorithm provides a `FindRoot` method as above which throws a NonConvergenceException if it fails. However, since not finding a root is not exactly exceptional, most algorithms also provide an exception-free `TryFindRoot` code path with the common Try-pattern as in `TryParse`. This also works with F# pattern matching:
 
