@@ -20,6 +20,8 @@ Previously our order statistics and quantile functions were quite limited. With 
 
 All of them are implemented on top of the quantile function. We always default to approximately median-unbiased quantiles, usually denoted as type R-8, which does _not_ assume samples to be normally distributed. If you need compatibility with another implementation, you can use `QuantileCustom` which accepts either a `QuantileDefinition` enum (we support all 9 R-types, SAS 1-5, Excel, Nist, Hydrology, etc.) or a 4-parameter definition as in Mathematica.
 
+For the empirical inverse cummulative distribution, which is essentially an R1-type quantile, you can use the new `Statistics.InverseCDF` function.
+
 ### More efficient ways to estimate statistics
 
 Previously there were two ways to estimate some statistics from a sample set: The `Statistics` class provided static extension methods to evaluate a single statistic from an enumerable, and `DescriptiveStatistics` to compute a whole set of standard statistics at once. This was unsatisfactory since it was not very efficient: the `DescriptiveStatistics` way actually required more than one pass internally (mostly because of the median) and it was not leveraging the fact that the sample set may already be sorted.
@@ -48,8 +50,16 @@ This is equivalent to executing `IQR(c(3,1,2,4), type=8)` in R, with quantile de
 
 **StreamingStatistics** estimates statistics in a single pass without memorization and implements Minimum, Maximum, Mean, Variance, StandardDeviation, PopulationVariance, PopulationStandardDeviation. It does not implement any order statistics, since they require sorting and are thus not computable in a single pass without keeping the data in memory. No function of this class has any side effects on the data.
 
-The **Statistics** class has been updated to leverage these new implementations internally, and implements all of the statistics mentioned above as extension methods on enumerables. In addition it now also provides an empirical `InverseCDF` function, and provides alternative implementations with a `Func`-suffix for some of the statistics that instead of a parameter return a lambda/function that can be evaluated multiple times efficiently (e.g. for plotting): Quantile, QuantileCustom, Percentile, InverseCDF, OrderStatistic. No function of this class has any side effects on the data.
+The **Statistics** class has been updated to leverage these new implementations internally, and implements all of the statistics mentioned above as extension methods on enumerables. No function of this class has any side effects on the data.
 
     var iqr = new double[] { 3.0, 1.0, 2.0, 4.0 }.InterquartileRange(); // iqr = 2.16666666666667
 
 Note that this is generally slower than ArrayStatistis because it requires to copy the array to make sure there are no side effects, and much slower than SortedArrayStatistics which would have constant time (assuming we sorted it manually first).
+
+### Repeated Evaluation and Precomputed Functions
+
+Most of the quantile functions accept a `tau`-parameter. Often you need to evaluate that function with not one but a whole range of values for that parameter, say for plotting. In such scenarios it is advantageous to first sort the data and then use the `SortedArrayStatistics` functions with constant time complexity. For convenience we also provide alternative implementations with the `Func`-suffix in the `Statistics` class that do exactly that: instead of accepting a `tau`-parameter themselves, they return a function that accepts `tau`:
+
+    var icdf = new[] { 3.0, 1.0, 2.0, 4.0 }.InverseCDFFunc();
+    var a = icdf(0.3); // 2
+    var b = new[] { 0.0, 0.1, 0.5, 0.9, 1.0 }.Select(icdf).ToArray(); // 1,1,2,4,4
