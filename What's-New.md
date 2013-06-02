@@ -16,6 +16,8 @@ We use Brent's method as default algorithm, implemented in the `Brent` class. Wh
 
 Example: Find the real roots of the cubic polynomial `2x^3 + 4x^2 - 50x + 6`:
 
+![Graph of the polynomial, showing the 3 roots](images/rootfinding-eq2.png)
+
     Func<double, double> f = x => Evaluate.Polynomial(x, 6, -50, 4, 2);
     Brent.FindRoot(f, -6.5, -5.5, 1e-8, 100); // -6.14665621970684
     Brent.FindRoot(f, -0.5, 0.5, 1e-8, 100); // 0.121247371972135
@@ -33,7 +35,9 @@ Each algorithm provides a `FindRoot` method as above which throws a NonConvergen
 
 If you also know the function's first derivative you may want to use Newton-Raphson instead. It has been modified slightly to try to recover (instead of just failing) when overshooting, converging too slow or unexpected bracketing (e.g. in the presence of poles).
 
-Example: `x -> f(x) = 1/(x-2)+x+2`, with a pole at `x==2`:
+Example: Assume we want to find solutions of `x+1/(x-2) == -2`, hence `x -> f(x) = 1/(x-2)+x+2` with a pole at `x==2`:
+
+![Graph of the rational function, showing two roots and a pole](images/rootfinding-eq3.png)
 
     Func<double, double> f = x => 1/(x - 2) + x + 2;
     Func<double, double> df = x => -1/(x*x - 4*x + 4) + 1;
