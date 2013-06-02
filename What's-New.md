@@ -28,8 +28,8 @@ Note that there are better algorithms for finding (all) roots of a polynomial. W
 Each algorithm provides a `FindRoot` method as above which throws a NonConvergenceException if it fails. However, since not finding a root is not exactly exceptional, most algorithms also provide an exception-free `TryFindRoot` code path with the common Try-pattern as in `TryParse`. This also works with F# pattern matching:
 
     match Brent.TryFindRoot((fun x -> Evaluate.Polynomial(x, 6., -50., 4., 2.)), -6.5, -5.5, 1.e-8, 100) with
-    | (true, root) -> sprintf "Root at %f" root
-    | (false, _) -> "No root found"
+    | true, root -> sprintf "Root at %f" root
+    | false, _ -> "No root found"
 
 ### Hybrid Newton-Raphson
 
