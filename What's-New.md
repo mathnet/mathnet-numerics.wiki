@@ -4,7 +4,43 @@ This page only shows a few highlights or important changes for each release, but
 
 ## Root finding
 
-We now provide basic root finding algorithms. A root of a function `x -> f(x)` is a solution of the equation `f(x)=0`. Root-finding algorithms can thus help finding numerical real solutions of equations, provided the resulting `f` is "reasonably well-behaved" and we expect a root in the interval `[a,b]`.
+We now provide basic root finding algorithms. A root of a function `x -> f(x)` is a solution of the equation `f(x)=0`. Root-finding algorithms can thus help finding numerical real solutions of arbitrary equations, provided `f` is reasonably well-behaved and we already have an idea about an interval `[a,b]` where we expect a root. As usual, there is a facade class `RealRoots` for simple scenarios, but you can also directly use one of the algorithms in the `Algorithms` sub-namespace.
+
+    RealRoots.OfFunction(x => x*x - 4, -5, 5) // -2.00000000046908
+    RealRoots.OfFunction(x => x*x - 4, -5, 5, accuracy: 1e-14) // -2 (exact)
+    RealRoots.OfFunctionAndDerivative(x => x*x - 4, x => 2*x, -5, 5) // -2 (exact)
+
+### Brent's Method
+
+We use Brent's method as default algorithm, implemented in the `Brent` class. When directly using the algorithm you can specify more parameters, like the maximum number of iterations.
+
+Example: Find the real roots of the cubic polynomial `2x^3 + 4x^2 - 50x + 6`:
+
+    Func<double, double> f = x => Evaluate.Polynomial(x, 6, -50, 4, 2);
+    Brent.FindRoot(f, -6.5, -5.5, 1e-8, 100); // -6.14665621970684
+    Brent.FindRoot(f, -0.5, 0.5, 1e-8, 100); // 0.121247371972135
+    Brent.FindRoot(f, 3.5, 4.5, 1e-8, 100); // 4.02540884774855
+
+Note that algorithms like Brent are not ideal for finding (all) roots of a polynomial. We plan to add specific polynomial root finding algorithms later.
+
+Each algorithm provides a `FindRoot` method as above which throws a NonConvergenceException if it fails. However, since not finding a root is not exactly exceptional, most algorithms also provide an exception-free `TryFindRoot` code path with the common Try-pattern as in `TryParse`. This also works with F# pattern matching:
+
+    match Brent.TryFindRoot((fun x -> Evaluate.Polynomial(x, 6., -50., 4., 2.)), -6.5, -5.5, 1.e-8, 100) with
+    | (true, root) -> sprintf "Root at %f" root
+    | (false, _) -> "No root found"
+
+### Hybrid Newton-Raphson
+
+If you also know the function's first derivative you may want to use Newton-Raphson instead. It has been modified slightly to try to recover (instead of just failing) when overshooting, converging too slow or unexpected bracketing (e.g. in the presence of poles).
+
+Example: `x -> f(x) = 1/(x-2)+x+2`, with a pole at `x==2`:
+
+    Func<double, double> f = x => 1/(x - 2) + x + 2;
+    Func<double, double> df = x => -1/(x*x - 4*x + 4) + 1;
+    HybridNewtonRaphson.FindRoot(f, df, -2, -1, 1e-14, 100, 20);
+    HybridNewtonRaphson.FindRoot(f, df, 1, 1.99, 1e-14, 100, 20);
+    HybridNewtonRaphson.FindRoot(f, df, -1.5, 1.99, 1e-14, 100, 20);
+    HybridNewtonRaphson.FindRoot(f, df, 1, 6, 1e-14, 100, 20);
 
 # New in v2.5 (April 2013)
 
