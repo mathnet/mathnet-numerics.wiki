@@ -31,7 +31,7 @@ Each algorithm provides a `FindRoot` method as above which throws a NonConvergen
     | true, root -> sprintf "Root at %f" root
     | false, _ -> "No root found"
 
-### Hybrid Newton-Raphson
+### Robust Newton-Raphson
 
 If you also know the function's first derivative you may want to use Newton-Raphson instead. It has been modified slightly to try to recover (instead of just failing) when overshooting, converging too slow or unexpected bracketing (e.g. in the presence of poles).
 
@@ -41,10 +41,10 @@ Example: Assume we want to find solutions of `x+1/(x-2) == -2`, hence `x -> f(x)
 
     Func<double, double> f = x => 1/(x - 2) + x + 2;
     Func<double, double> df = x => -1/(x*x - 4*x + 4) + 1;
-    HybridNewtonRaphson.FindRoot(f, df, -2, -1, 1e-14, 100, 20); // -1.73205080756888
-    HybridNewtonRaphson.FindRoot(f, df, 1, 1.99, 1e-14, 100, 20); // 1.73205080756888
-    HybridNewtonRaphson.FindRoot(f, df, -1.5, 1.99, 1e-14, 100, 20); // 1.73205080756888
-    HybridNewtonRaphson.FindRoot(f, df, 1, 6, 1e-14, 100, 20); // 1.73205080756888
+    RobustNewtonRaphson.FindRoot(f, df, -2, -1, 1e-14, 100, 20); // -1.73205080756888
+    RobustNewtonRaphson.FindRoot(f, df, 1, 1.99, 1e-14, 100, 20); // 1.73205080756888
+    RobustNewtonRaphson.FindRoot(f, df, -1.5, 1.99, 1e-14, 100, 20); // 1.73205080756888
+    RobustNewtonRaphson.FindRoot(f, df, 1, 6, 1e-14, 100, 20); // 1.73205080756888
 
 # New in v2.5 (April 2013)
 
