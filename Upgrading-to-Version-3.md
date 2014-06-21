@@ -9,6 +9,7 @@ For a list of all the changes, see [release notes](http://numerics.mathdotnet.co
 ### Namespaces
 
 * All the `.Algorithms` namespaces have been dropped. Fix: remove the Algorithm part.
+* Some of the facade classes like `Interpolate` have been moved up to the root namespace. 
 * The Linear Algebra `.Generic` namespace was removed. Fix: use the parent namespace `MathNet.Numerics.LinearAlgebra` instead.
 
 ### Matrices and Vectors
@@ -16,13 +17,18 @@ For a list of all the changes, see [release notes](http://numerics.mathdotnet.co
 * We recommend to always declare matrix and vector variables with the generic root type, e.g. `Matrix<double>`. You'll never have to cast between different types within the type hierarchy again.
 * There is now a generic way to create matrices and vectors using the builder class. For example, `Vector<double>.Build.Random(10)` creates a random dense vector of the length 10. Tip: since you often only work with one data type, e.g. doubles, consider declaring `var M = Matrix<double>.Build;`. Creating a diagonal identity matrix of order 4 then simply becomes `M.DiagonalIdentity(4);`.
 * There is usually no need to open the type specific namespaces, unless you want to use their static functions to create instances.
+* Use matrix instance methods like `QR` to create decompositions, instead of constructing them manually.
 * If you use the MKL native provider, consider to use `Control.UseNativeMKL()` instead of creating a provider instance yourself.
 
 ### Distributions
 
 * Probability distributions are now immutable. If you need to modify a parameter, create a new instance. However, in most cases you actually do not need an instance anymore: all of the distribution classes now provide their distribution functions as well as sampling routines directly as static functions.
 
-### F#
+### Fsharp
 
 * The Matrix, DenseMatrix etc. modules have been extended, using them may be move convenient.
 * The packages now contain a MathNet.Numerics.fsx loader script that adds proper FSI printers for matrices and vectors.
+
+### Precision
+
+* If you use AlmostEqual with numbers-between/ULP semantics, please do review your code to make sure you're still using the expected variant!
