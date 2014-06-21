@@ -6,8 +6,10 @@ Almost all of the breaking changes are quite easy to fix in user code, but they 
 
 For a list of all the changes, see [release notes](http://numerics.mathdotnet.com/docs/ReleaseNotes.html).
 
-### Namespaces
+### Assemblies & Namespaces
 
+* No more MathNet.Numerics.IO assembly (see MathNet.Numerics.Data packages instead).
+* No more reference to the zlib package.
 * All the `.Algorithms` namespaces have been dropped. Fix: remove the Algorithm part.
 * Some of the facade classes like `Interpolate` have been moved up to the root namespace. 
 * The Linear Algebra `.Generic` namespace was removed. Fix: use the parent namespace `MathNet.Numerics.LinearAlgebra` instead.
