@@ -26,7 +26,8 @@ For a list of all the changes, see [release notes](http://numerics.mathdotnet.co
 
 ### Fsharp
 
-* The packages now contain a MathNet.Numerics.fsx loader script that adds proper FSI printers for matrices and vectors.
+* Tip: The packages now contain a MathNet.Numerics.fsx loader script that adds proper FSI printers for matrices and vectors.
+* Tip: Math.NET Numerics is included in FsLab, in the next version with nice MathJax/LaTeX formatting in FsLab journals.
 
 ### Precision
 
