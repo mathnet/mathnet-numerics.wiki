@@ -26,7 +26,6 @@ For a list of all the changes, see [release notes](http://numerics.mathdotnet.co
 
 ### Fsharp
 
-* The Matrix, DenseMatrix etc. modules have been extended, using them may be move convenient.
 * The packages now contain a MathNet.Numerics.fsx loader script that adds proper FSI printers for matrices and vectors.
 
 ### Precision
